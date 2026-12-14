@@ -1,0 +1,76 @@
+/* Office Toolkit 소개 페이지. 앱의 색과 Windows 글꼴을 그대로 쓴다. 외부 요청 없음. */
+:root {
+  --ink: #14223a;
+  --muted: #53627a;
+  --paper: #ffffff;
+  --wash: #edf3fa;
+  --line: #d5deea;
+  --accent: #0067c0;
+  --needs: #8a4b00;
+  --needs-bg: #fdf0da;
+  --wide: 68rem;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1.0625rem/1.6 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+}
+.wrap { width: min(var(--wide), 100% - 2.5rem); margin-inline: auto; }
+h1, h2, h3 { font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif; line-height: 1.15; }
+h1 { font-size: clamp(2.25rem, 6vw, 3.75rem); font-weight: 650; letter-spacing: -0.02em; margin: 0 0 1rem; max-width: 18ch; }
+h2 { font-size: 1.75rem; font-weight: 620; margin: 0 0 1rem; }
+h3 { font-size: 1.125rem; margin: 1.75rem 0 0.25rem; }
+p, li { max-width: 68ch; }
+a { color: var(--accent); }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1.25rem; }
+.brand { display: flex; align-items: center; gap: 0.625rem; color: var(--ink); font-weight: 650; text-decoration: none; }
+.brand img { width: 32px; height: 32px; }
+nav { display: flex; gap: 1.25rem; }
+nav a { color: var(--muted); text-decoration: none; }
+nav a:hover { color: var(--ink); }
+
+.hero { background: var(--wash); }
+.hero main { padding-top: 2.5rem; }
+.lead { font-size: 1.25rem; color: var(--muted); margin: 0 0 1.75rem; max-width: 52ch; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.875rem 1.25rem; }
+.button {
+  display: inline-block; padding: 0.75rem 1.5rem; border-radius: 6px;
+  background: var(--accent); color: #fff; font-weight: 600; text-decoration: none;
+}
+.button:hover { background: #00539b; }
+.note { color: var(--muted); font-size: 0.9375rem; margin: 0; }
+.shot { display: block; width: 100%; height: auto; margin-top: 2.5rem; border: 1px solid var(--line); border-bottom: 0; border-radius: 10px 10px 0 0; }
+
+section { padding-block: 3.5rem; }
+
+.tools { width: 100%; border-collapse: collapse; }
+.tools th, .tools td { text-align: left; vertical-align: top; padding: 0.9rem 1rem 0.9rem 0; border-bottom: 1px solid var(--line); }
+.tools thead th { font-size: 0.9375rem; font-weight: 600; color: var(--muted); }
+.tools tbody th { font-weight: 650; white-space: nowrap; }
+.tools td:last-child { padding-right: 0; width: 12rem; }
+.needs { display: inline-block; padding: 0.1rem 0.5rem; border-radius: 4px; background: var(--needs-bg); color: var(--needs); font-size: 0.9375rem; }
+.works { color: var(--muted); font-size: 0.9375rem; }
+
+.price { background: var(--wash); }
+.amount { font-size: 3rem; font-weight: 650; line-height: 1; margin: 0 0 0.5rem; }
+.notice { border-left: 4px solid var(--needs); background: var(--needs-bg); padding: 1rem 1.25rem; margin-block: 1.5rem; max-width: 72ch; }
+.notice p { margin: 0; }
+
+details { border-bottom: 1px solid var(--line); padding-block: 0.875rem; max-width: 72ch; }
+summary { font-weight: 600; cursor: pointer; }
+details p { margin-bottom: 0.25rem; }
+
+footer { border-top: 1px solid var(--line); padding-block: 2rem 3rem; color: var(--muted); font-size: 0.9375rem; }
+.doc { padding-block: 2rem 4rem; }
+.doc h1 { font-size: 2.25rem; }
+
+@media (max-width: 40rem) {
+  nav { gap: 0.875rem; font-size: 0.9375rem; }
+  .tools thead { position: absolute; left: -9999px; }
+  .tools tr { display: block; padding-block: 0.875rem; border-bottom: 1px solid var(--line); }
+  .tools th, .tools td, .tools td:last-child { display: block; width: auto; padding: 0.15rem 0; border: 0; }
+}
